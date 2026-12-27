@@ -27,3 +27,6 @@ yarn-error.log
 # OS
 .DS_Store
 Thumbs.db
+
+# Apache config, unused on Vercel
+.htaccess

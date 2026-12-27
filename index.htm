@@ -28,11 +28,11 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fbfcfb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f5c46'/%3E%3Cpath d='M6 9l5 14 5-12 5 12 5-14' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;family=Source+Serif+4:opsz,wght@8..60,400..600&amp;display=swap">
+  <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
 {
@@ -135,6 +135,9 @@
   </script>
 
   <style>
+    @font-face { font-family: "Libre Franklin"; src: url("/fonts/libre-franklin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
     :root {
       --paper: #fbfcfb;
       --ink: #18201d;
@@ -457,7 +460,7 @@
             <p>The test measures finding the right file, not whether the root cause is correct.</p>
             <p>Repo Agent works under a hard spend limit and runs tests in a Docker sandbox with no network. A person has to approve before it opens a draft pull request.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/AutonomousAI" aria-label="Code for Repo Agent">Code</a></li>
+              <li><a href="https://github.com/warisamir/AutonomousAI">Repo Agent code</a></li>
             </ul>
           </div>
         </article>
@@ -468,8 +471,8 @@
           <div class="text">
             <p>A demo that compares p95 latency with a budget for each of six request stages. It uses Resilience4j circuit breakers and OpenTelemetry tracing, and sends async alerts that suppress duplicates.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/latency-budget-tracker" aria-label="Code for Latency Budget Tracker">Code</a></li>
-              <li><a href="https://latency-budget-tracker.vercel.app" aria-label="Demo of Latency Budget Tracker">Demo</a></li>
+              <li><a href="https://github.com/warisamir/latency-budget-tracker">Latency Budget Tracker code</a></li>
+              <li><a href="https://latency-budget-tracker.vercel.app">Latency Budget Tracker demo</a></li>
             </ul>
           </div>
         </article>
@@ -480,7 +483,7 @@
           <div class="text">
             <p>Reads live trades and order books from Binance over a WebSocket, passes them through an in-process event bus with four worker threads, and serves them over a REST API.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/Market-Data-Platform" aria-label="Code for Market Data Platform">Code</a></li>
+              <li><a href="https://github.com/warisamir/Market-Data-Platform">Market Data Platform code</a></li>
             </ul>
           </div>
         </article>
@@ -491,8 +494,8 @@
           <div class="text">
             <p>A REST API that finds nearby pharmacies from coordinates and returns directions, using a third-party maps API.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/NearPharmaViaSpringboot" aria-label="Code for NearPharma">Code</a></li>
-              <li><a href="https://near-pharma-via-springboot.vercel.app" aria-label="Demo of NearPharma">Demo</a></li>
+              <li><a href="https://github.com/warisamir/NearPharmaViaSpringboot">NearPharma code</a></li>
+              <li><a href="https://near-pharma-via-springboot.vercel.app">NearPharma demo</a></li>
             </ul>
           </div>
         </article>
@@ -503,7 +506,7 @@
           <div class="text">
             <p>A microservices project with a gateway, Eureka service discovery and a config server. Activity recommendations come from an LLM (Gemini).</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/FitnessApiViaSpringboot" aria-label="Code for Fitness API">Code</a></li>
+              <li><a href="https://github.com/warisamir/FitnessApiViaSpringboot">Fitness API code</a></li>
             </ul>
           </div>
         </article>
@@ -514,7 +517,7 @@
           <div class="text">
             <p>A backend that generates website code from text prompts, with JWT authentication and project roles.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/AI-website-generator-backend" aria-label="Code for AI Website Generator backend">Code</a></li>
+              <li><a href="https://github.com/warisamir/AI-website-generator-backend">AI Website Generator backend code</a></li>
             </ul>
           </div>
         </article>
@@ -525,7 +528,7 @@
           <div class="text">
             <p>Kube Credential is two small Node.js services in TypeScript that issue and verify credentials, with a React front end and Docker Compose. The issuing service rejects duplicates.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/kubectl" aria-label="Code for Kube Credential">Code</a></li>
+              <li><a href="https://github.com/warisamir/kubectl">Kube Credential code</a></li>
             </ul>
           </div>
         </article>
@@ -536,7 +539,7 @@
           <div class="text">
             <p>Rescord is a chat app from 2023, modelled on Discord and built with Node.js and React. It has direct messages, friend invitations, and video rooms over WebRTC.</p>
             <ul class="links">
-              <li><a href="https://github.com/warisamir/clientserver" aria-label="Code for Rescord">Code</a></li>
+              <li><a href="https://github.com/warisamir/clientserver">Rescord code</a></li>
             </ul>
           </div>
         </article>
