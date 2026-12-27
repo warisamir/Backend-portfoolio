@@ -22,6 +22,6 @@ npx esbuild src/robot.mjs --bundle --minify --format=esm --legal-comments=inline
 
 ## Contact
 
-- Email: warisamir1918@gmail.com
+- Email: warisamir085@gmail.com
 - GitHub: https://github.com/warisamir
 - LinkedIn: https://www.linkedin.com/in/waris-amir-0387461b3/

@@ -6,8 +6,8 @@
 
 - M2P Fintech, Software Engineer, August 2026 to present: backend features for a lending platform in Java and Spring Boot.
 - CrashPlan, Associate Software Engineer, July 2025 to June 2026: multi-tenant admin tool, API gateway features and Kafka recovery workflows.
-- TheBingeTown, Software Development Engineer, January to April 2025: coupon redemption API.
-- Smollan Group, Backend Engineer Intern, May to November 2024: FastAPI services on Docker and Google Cloud Run.
+- TheBingeTown, Software Development Engineer, January to April 2025: coupon redemption API with Google Pay discounts, add-on pricing and booking audit tracking.
+- Smollan Group, Backend Engineer Intern, May to November 2024: about 60 REST APIs in Node.js (including a leaderboard and a chat system), a move to Python and FastAPI within one week, and deployments on Docker and Google Cloud Run.
 
 ## Projects
 
@@ -35,3 +35,4 @@ Email is the best way to reach Waris Amir. The address is in the Contact section
 - [GitHub](https://github.com/warisamir)
 - [LinkedIn](https://www.linkedin.com/in/waris-amir-0387461b3/)
 - [LeetCode](https://leetcode.com/u/warisamir19/)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/profile/warisamir1918)

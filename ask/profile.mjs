@@ -18,8 +18,12 @@ export const FACTS = [
     answer: "At CrashPlan, Waris built a multi-tenant admin tool in React and Spring Boot, API gateway features with JWT, Azure AD role-based access and Azure Key Vault, and Kafka retry and recovery workflows. He also moved the client job scheduler from a legacy Spring monolith to Spring Boot microservices using Quartz.",
   },
   {
-    keys: ["bingetown", "thebingetown", "smollan", "intern", "internship", "coupon"],
-    answer: "At TheBingeTown, Waris built a coupon redemption API and integrated its discounts with Google Pay. As an intern at Smollan Group, he containerized FastAPI services with Docker and moved deployments from virtual machines to Google Cloud Run.",
+    keys: ["bingetown", "thebingetown", "binge", "coupon", "coupons", "booking", "billing", "gpay"],
+    answer: "At TheBingeTown, Waris built a wrapper API for coupon redemption and integrated it with Google Pay, so discounts apply at payment. He also extended booking add-ons to be priced by quantity, weight and customization, added audit tracking for booking updates, and brought gift sales into the billing workflow.",
+  },
+  {
+    keys: ["smollan", "intern", "internship", "fastapi", "leaderboard", "whatsapp"],
+    answer: "As a backend engineer intern at Smollan Group, Waris built about 60 REST APIs from scratch in Node.js, for features including a leaderboard and a WhatsApp-style chat system. He then helped move that backend to Python and FastAPI within one week. He helped trace an issue affecting several micro-frontends to its root cause, containerized the services with Docker, moved deployments to Google Cloud Run, and set up a primary-replica architecture.",
   },
   {
     keys: ["java", "spring", "boot", "kafka", "backend", "microservices", "hibernate", "quartz"],
@@ -35,7 +39,7 @@ export const FACTS = [
   },
   {
     keys: ["node", "nodejs", "node.js", "typescript", "javascript", "express", "rescord", "kube", "credential", "chat"],
-    answer: "Two of Waris's projects use Node.js: Kube Credential, written in TypeScript, and Rescord, a 2023 chat app in JavaScript. His work experience is mainly in Java and Spring Boot.",
+    answer: "Waris built about 60 REST APIs in Node.js as an intern at Smollan Group. Two of his projects also use it: Kube Credential, written in TypeScript, and Rescord, a 2023 chat app in JavaScript. Since then he has worked mainly in Java and Spring Boot.",
   },
   {
     keys: ["react", "frontend", "front-end", "fullstack", "full-stack", "ui"],
@@ -54,8 +58,8 @@ export const FACTS = [
     answer: "Kubernetes and Go are things Waris is still learning. He has no professional experience with them listed here.",
   },
   {
-    keys: ["leetcode", "dsa", "algorithms", "contest", "competitive", "problem", "problems"],
-    answer: "Waris has solved more than 1,190 problems on LeetCode and ranked 763 of 30,000+ in a Biweekly Contest.",
+    keys: ["leetcode", "geeksforgeeks", "gfg", "dsa", "algorithms", "contest", "competitive", "problem", "problems"],
+    answer: "Waris has solved more than 1,190 problems on LeetCode and ranked 763 of 30,000+ in a Biweekly Contest. He has also solved 719 problems on GeeksforGeeks.",
   },
   {
     keys: ["education", "degree", "college", "university", "study", "studied", "btech", "graduate"],
