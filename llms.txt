@@ -1,0 +1,37 @@
+# Waris Amir
+
+> Waris Amir is a backend software engineer at M2P Fintech in Bengaluru, India. He builds Java and Spring Boot systems and LLM agents in Python. He is open to backend, full-stack and AI engineering roles.
+
+## Work
+
+- M2P Fintech, Software Engineer, August 2026 to present: backend features for a lending platform in Java and Spring Boot.
+- CrashPlan, Associate Software Engineer, July 2025 to June 2026: multi-tenant admin tool, API gateway features and Kafka recovery workflows.
+- TheBingeTown, Software Development Engineer, January to April 2025: coupon redemption API.
+- Smollan Group, Backend Engineer Intern, May to November 2024: FastAPI services on Docker and Google Cloud Run.
+
+## Projects
+
+- [Repo Agent](https://github.com/warisamir/AutonomousAI): alpha LLM agent that finds root causes in a code repository and cites file and line evidence.
+- [Latency Budget Tracker](https://github.com/warisamir/latency-budget-tracker): demo that compares p95 latency with a budget for six request stages.
+- [Market Data Platform](https://github.com/warisamir/Market-Data-Platform): live Binance trades and order books, served over a REST API.
+- [Kube Credential](https://github.com/warisamir/kubectl): two small TypeScript and Node.js services that issue and verify credentials.
+- [Rescord](https://github.com/warisamir/clientserver): 2023 chat app in JavaScript, Node.js and React.
+
+## Open source
+
+- [Keycloak pull request 55836](https://github.com/keycloak/keycloak/pull/55836): made build output reproducible. Merged December 2026.
+
+## Skills
+
+Java, Spring Boot, Python, Kafka, SQL databases, REST APIs, React, TypeScript, Node.js. Still learning: Kubernetes and Go.
+
+## Contact
+
+Email is the best way to reach Waris Amir. The address is in the Contact section of the portfolio.
+
+## Profiles
+
+- [Portfolio](https://backend-portfoolio.vercel.app/)
+- [GitHub](https://github.com/warisamir)
+- [LinkedIn](https://www.linkedin.com/in/waris-amir-0387461b3/)
+- [LeetCode](https://leetcode.com/u/warisamir19/)
