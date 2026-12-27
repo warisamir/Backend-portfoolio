@@ -1,0 +1,105 @@
+// The only facts the assistant may use. The browser matches questions against
+// them when the model is unavailable, and the API sends them to the model.
+export const FACTS = [
+  {
+    keys: ["who", "about", "yourself", "introduce", "summary", "waris", "profile"],
+    answer: "Waris Amir is a backend software engineer at M2P Fintech in Bengaluru, India. He builds Java and Spring Boot systems for a lending platform, and LLM agents in Python.",
+  },
+  {
+    keys: ["experience", "years", "career", "worked", "history", "jobs", "companies", "long"],
+    answer: "Waris has worked in software engineering roles since January 2025: TheBingeTown (January to April 2025), CrashPlan (July 2025 to June 2026) and M2P Fintech (August 2026 to present). Before that he was a backend engineer intern at Smollan Group from May to November 2024.",
+  },
+  {
+    keys: ["m2p", "fintech", "lending", "loan", "current", "currently", "now", "payments"],
+    answer: "At M2P Fintech, Waris builds backend features for a lending platform in Java and Spring Boot, on MySQL and Oracle. He built a co-lending repayment schedule API and an originator onboarding API, made credit bureau timeouts configurable to stop connection pool exhaustion and pod restarts, and led six root-cause investigations.",
+  },
+  {
+    keys: ["crashplan", "backup", "multi-tenant", "tenant", "saas", "admin", "gateway"],
+    answer: "At CrashPlan, Waris built a multi-tenant admin tool in React and Spring Boot, API gateway features with JWT, Azure AD role-based access and Azure Key Vault, and Kafka retry and recovery workflows. He also moved the client job scheduler from a legacy Spring monolith to Spring Boot microservices using Quartz.",
+  },
+  {
+    keys: ["bingetown", "thebingetown", "smollan", "intern", "internship", "coupon"],
+    answer: "At TheBingeTown, Waris built a coupon redemption API and integrated its discounts with Google Pay. As an intern at Smollan Group, he containerized FastAPI services with Docker and moved deployments from virtual machines to Google Cloud Run.",
+  },
+  {
+    keys: ["java", "spring", "boot", "kafka", "backend", "microservices", "hibernate", "quartz"],
+    answer: "Java and Spring Boot are Waris's main tools. He uses them at M2P Fintech for lending APIs, and used them at CrashPlan for Kafka retry and recovery workflows, API gateway features and a job scheduler migration to microservices.",
+  },
+  {
+    keys: ["ai", "llm", "agent", "agents", "rag", "claude", "embeddings", "repo", "autonomous", "genai", "vector"],
+    answer: "Waris built Repo Agent, an open-source LLM agent in Python that is still an alpha. It uses retrieval-augmented generation (RAG) and tool calling to look for the root cause of problems in a code repository, and must cite file and line evidence. In a 15-question test on its own code, the right file was in the top 5 for 12 questions, against 5 for identifier search. That test measures finding the right file, not whether the root cause is correct.",
+  },
+  {
+    keys: ["project", "projects", "built", "portfolio", "latency", "pharmacy", "nearpharma", "market", "binance", "fitness", "generator", "demo"],
+    answer: "Waris's projects include Repo Agent (an LLM agent for code investigation), Latency Budget Tracker (a demo that checks p95 latency for six request stages), Market Data Platform (live Binance data over a REST API), NearPharma (nearby pharmacies from coordinates), Fitness API (Spring Cloud microservices), and an AI Website Generator backend.",
+  },
+  {
+    keys: ["node", "nodejs", "node.js", "typescript", "javascript", "express", "rescord", "kube", "credential", "chat"],
+    answer: "Two of Waris's projects use Node.js: Kube Credential, written in TypeScript, and Rescord, a 2023 chat app in JavaScript. His work experience is mainly in Java and Spring Boot.",
+  },
+  {
+    keys: ["react", "frontend", "front-end", "fullstack", "full-stack", "ui"],
+    answer: "Waris is mainly a backend engineer, but he built a multi-tenant admin tool in React and Spring Boot at CrashPlan, and uses React in several projects, including Latency Budget Tracker and Rescord.",
+  },
+  {
+    keys: ["open-source", "opensource", "keycloak", "contribution", "contributions", "pull", "github"],
+    answer: "Waris has a merged pull request in Keycloak (#55836, December 2026). It made the output of kc.sh build reproducible by replacing unordered maps and sets with ordered ones, with a regression test. Classes that differed between builds went from 2 of 1,511 to 0.",
+  },
+  {
+    keys: ["skills", "skill", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "cloud", "aws", "docker"],
+    answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI, Node.js and React; Kafka, RabbitMQ, Redis and Quartz; MySQL, PostgreSQL, MongoDB and Oracle; and Docker, AWS, Google Cloud Run, Azure AD and GitHub Actions. He is still learning Kubernetes and Go.",
+  },
+  {
+    keys: ["kubernetes", "k8s", "go", "golang", "learning"],
+    answer: "Kubernetes and Go are things Waris is still learning. He has no professional experience with them listed here.",
+  },
+  {
+    keys: ["leetcode", "dsa", "algorithms", "contest", "competitive", "problem", "problems"],
+    answer: "Waris has solved more than 1,190 problems on LeetCode and ranked 763 of 30,000+ in a Biweekly Contest.",
+  },
+  {
+    keys: ["education", "degree", "college", "university", "study", "studied", "btech", "graduate"],
+    answer: "Waris has a B.Tech in Information Technology from ABES Engineering College, Ghaziabad (2020 to 2024).",
+  },
+  {
+    keys: ["hire", "hiring", "available", "open", "role", "roles", "contact", "email", "reach", "resume", "cv", "linkedin"],
+    answer: "Waris is open to backend, full-stack and AI engineering roles. Email is the best way to reach him: the address and his resume are in the Contact section of this page.",
+  },
+];
+
+export const UNKNOWN =
+  "I don't have that information about Waris. Please ask him by email: the address is in the Contact section of this page.";
+
+const STOP = new Set(
+  "a an and are at can could did do does for from has have he her his how i in is it me of on or tell that the there they this to us was what when where which will with would you your any much many use used uses using".split(" "),
+);
+const GENERAL = new Set("about experience worked project projects built skills tools open role roles problem problems current now".split(" "));
+const PRIVATE = /\b(salary|ctc|pay|paid|package|compensation|notice|visa|sponsor\w*|relocat\w*|age|old|married|religion|address|phone|number)\b/i;
+
+/** Best prewritten answer for a question, or UNKNOWN when nothing fits. */
+export function answerFromFacts(question) {
+  if (PRIVATE.test(question)) return UNKNOWN;
+  const words = question
+    .toLowerCase()
+    .replace(/open source/g, "open-source")
+    .replace(/full stack/g, "full-stack")
+    .replace(/[^a-z0-9.\-\s]/g, " ")
+    .split(/\s+/)
+    .map((word) => word.replace(/^[.\-]+|[.\-]+$/g, ""))
+    .filter((word) => word && !STOP.has(word));
+  let best = null;
+  let bestScore = 0;
+  for (const fact of FACTS) {
+    let score = 0;
+    for (const word of new Set(words)) {
+      // Specific words such as "java" beat general ones such as "experience".
+      if (fact.keys.includes(word)) score += word === "waris" ? 0.5 : GENERAL.has(word) ? 1 : 3;
+    }
+    if (score > bestScore) {
+      best = fact;
+      bestScore = score;
+    }
+  }
+  const onlyName = words.length > 1 && bestScore < 1;
+  return best && !onlyName ? best.answer : UNKNOWN;
+}

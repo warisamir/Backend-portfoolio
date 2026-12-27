@@ -25,13 +25,13 @@
   <meta property="og:image:alt" content="Waris Amir, backend engineer in Bengaluru">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfcfb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0c12">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/favicon.png">
 
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
@@ -53,7 +53,7 @@
       "@id": "https://backend-portfoolio.vercel.app/#page",
       "url": "https://backend-portfoolio.vercel.app/",
       "name": "Waris Amir, backend engineer",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://backend-portfoolio.vercel.app/#website"
@@ -134,497 +134,275 @@
 }
   </script>
 
-  <style>
-    @font-face { font-family: "Libre Franklin"; src: url("/fonts/libre-franklin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-    @font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-
-    :root {
-      --paper: #fbfcfb;
-      --ink: #18201d;
-      --muted: #56615c;
-      --rule: #cfd6d2;
-      --accent: #0f5c46;
-      --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-      --serif: "Source Serif 4", Charter, Georgia, serif;
-      --margin-col: 12.5rem;
-      --gap: 3rem;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #131715;
-        --ink: #e3e8e5;
-        --muted: #9ba7a1;
-        --rule: #3d4742;
-        --accent: #86cdb3;
-      }
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      color-scheme: light dark;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 1.125rem/1.6 var(--serif);
-    }
-
-    .page {
-      max-width: 62rem;
-      margin: 0 auto;
-      padding: 0 2rem 5rem;
-    }
-
-    h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
-    h1, h2, h3 { font-family: var(--sans); line-height: 1.2; text-wrap: balance; }
-
-    a {
-      color: var(--accent);
-      text-decoration-line: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.18em;
-    }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .skip {
-      position: absolute;
-      left: 1rem;
-      top: -4rem;
-      z-index: 1;
-      padding: 0.5rem 1rem;
-      background: var(--paper);
-      font-family: var(--sans);
-    }
-    .skip:focus { top: 1rem; }
-    main:focus { outline: none; }
-
-    /* Rows share one grid: notes in the margin, text beside them. */
-    .row {
-      display: grid;
-      grid-template-columns: var(--margin-col) minmax(0, 1fr);
-      grid-template-rows: auto 1fr;
-      column-gap: var(--gap);
-    }
-    .row > * { grid-column: 2; }
-    .row > .note {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      padding-top: 0.2rem;
-      font: 400 0.9rem/1.55 var(--sans);
-      color: var(--muted);
-    }
-    .note span { display: block; }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 1.75rem;
-      margin-left: calc(var(--margin-col) + var(--gap));
-      padding: 1.5rem 0;
-      font: 500 0.95rem/1.6 var(--sans);
-    }
-    nav a { padding: 0.25rem 0; color: var(--ink); text-decoration-line: none; }
-    nav a:hover { text-decoration-line: underline; }
-
-    .intro { padding: 4rem 0 5rem; }
-    .intro .note { padding-top: 1rem; }
-    h1 {
-      font-size: clamp(2.5rem, 7vw, 3.75rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-    }
-    .lead {
-      max-width: 31em;
-      margin-top: 1.5rem;
-      font-size: clamp(1.3rem, 2.6vw, 1.6rem);
-      line-height: 1.42;
-      text-wrap: pretty;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem 1.5rem;
-      margin-top: 0.7rem;
-      list-style: none;
-      font: 500 0.95rem/1.7 var(--sans);
-    }
-    .intro .links { margin-top: 1.75rem; }
-
-    section { border-top: 2px solid var(--ink); padding: 1.5rem 0 4.5rem; }
-    h2 {
-      margin-left: calc(var(--margin-col) + var(--gap));
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    section > .row { margin-top: 2.75rem; }
-    section > h2 + .row { margin-top: 1.75rem; }
-
-    h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.008em; }
-    h3 .role { font-weight: 400; color: var(--muted); }
-    .text { max-width: 36em; margin-top: 0.5rem; }
-    .text p + p { margin-top: 0.8rem; }
-    .text ul:not(.links) { padding-left: 1.1em; }
-    .text ul:not(.links) li + li { margin-top: 0.4rem; }
-    li::marker { color: var(--muted); }
-
-    h2 + .row > .text:first-child { margin-top: 0; }
-    code { font: 0.88em/1 ui-monospace, Consolas, Menlo, monospace; }
-
-    .lead-project h3 { font-size: 1.5rem; }
-
-    figure {
-      margin: 1.5rem 0;
-      padding: 1rem 0;
-      border-block: 1px solid var(--rule);
-      font: 400 0.95rem/1.5 var(--sans);
-    }
-    figcaption { margin-bottom: 0.9rem; color: var(--muted); }
-    .result {
-      display: grid;
-      grid-template-columns: 9.5rem minmax(0, 13rem) auto;
-      align-items: center;
-      gap: 0.25rem 1.25rem;
-    }
-    .result + .result { margin-top: 0.5rem; }
-    .result strong { font-weight: 600; font-variant-numeric: tabular-nums; }
-    /* One mark per question: 15 in all, the found ones filled. */
-    .ticks { display: block; width: 100%; height: auto; }
-    .ticks path { fill: none; stroke: var(--rule); stroke-width: 16; stroke-dasharray: 10 4; }
-    .ticks .found { stroke: var(--accent); }
-
-    .skills { margin-top: 1.25rem; }
-    .skills .row { padding: 0.5rem 0; }
-
-    @media screen and (max-width: 47.99rem) {
-      body { font-size: 1.0625rem; }
-      .page { padding: 0 1.25rem 4rem; }
-      .row { display: block; }
-      .row > .note { padding-top: 0.25rem; }
-      .note span { display: inline; }
-      .note span:not(:last-child)::after { content: ","; }
-      nav, h2 { margin-left: 0; }
-      nav { gap: 0.25rem 1rem; padding: 1rem 0; }
-      .links { column-gap: 1rem; }
-      .intro { padding: 2.5rem 0 3.5rem; }
-      .intro .note { padding-top: 0.75rem; }
-      section { padding: 1.25rem 0 3.5rem; }
-      .links a { display: inline-block; padding: 0.2rem 0; }
-      .result { grid-template-columns: minmax(0, 1fr) auto; }
-      .result .ticks { grid-column: 1 / -1; grid-row: 2; max-width: 16rem; }
-      .result + .result { margin-top: 0.9rem; }
-      .skills .row > .note { padding: 0; }
-    }
-
-    @media print {
-      :root {
-        --paper: #fff;
-        --ink: #000;
-        --muted: #444;
-        --rule: #bbb;
-        --accent: #0f5c46;
-        --margin-col: 10.75rem;
-        --gap: 1.5rem;
-      }
-      @page { margin: 16mm; }
-      html { color-scheme: light; font-size: 9.5pt; }
-      .page { max-width: none; padding: 0; }
-      nav, .skip { display: none; }
-      .intro { padding: 0 0 1.5rem; }
-      h1 { font-size: 2.4rem; }
-      .lead { max-width: none; font-size: 1.25rem; }
-      section { padding: 0.75rem 0 1.5rem; }
-      section > .row { margin-top: 1.25rem; }
-      section > h2 + .row, .skills { margin-top: 0.75rem; }
-      .text { max-width: none; }
-      .skills .row { padding: 0.2rem 0; }
-      h2, h3 { break-after: avoid; }
-      .row, figure, li { break-inside: avoid; }
-      #projects .links a::after, #open-source .links a::after {
-        content: " (" attr(href) ")";
-        font-weight: 400;
-        overflow-wrap: anywhere;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <canvas id="stage" aria-hidden="true"></canvas>
 
-  <div class="page">
-    <header>
-      <nav aria-label="Sections">
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#open-source">Open source</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <header class="top">
+    <a href="#main">Waris Amir</a>
+    <nav aria-label="Sections">
+      <a href="#ask">Ask</a>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <main id="main" tabindex="-1">
-      <div class="row intro">
-        <h1>Waris Amir</h1>
-        <p class="note"><span>Software Engineer</span> <span>M2P Fintech</span> <span>Bengaluru</span></p>
+  <main id="main" tabindex="-1">
+    <div class="hero" data-pose="hero">
+      <h1><span>Waris</span> <span>Amir</span></h1>
+      <div class="hero-foot">
+        <p>I’m Waris Amir, a backend engineer at M2P Fintech in Bengaluru, India. I build Java and Spring Boot systems for a lending platform. I also build LLM agents in Python.</p>
         <div>
-          <p class="lead">I’m Waris Amir, a backend engineer at M2P Fintech in Bengaluru, India. I build Java and Spring Boot systems for a lending platform. I also build LLM agents in Python. I’m open to backend, full-stack and AI engineering roles.</p>
+          <a class="button" href="#ask" data-open-ask>Ask my robot</a>
           <ul class="links">
             <li><a href="https://drive.google.com/file/d/1QHUsyAObkpGDqaLeomDw647ZHp4gwNA_/view?usp=sharing">Resume</a></li>
-            <li><a href="mailto:warisamir1918@gmail.com">Email</a></li>
             <li><a href="https://github.com/warisamir">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/waris-amir-0387461b3/">LinkedIn</a></li>
             <li><a href="https://leetcode.com/u/warisamir19/">LeetCode</a></li>
           </ul>
         </div>
       </div>
+    </div>
 
-      <section id="work" aria-labelledby="work-h">
-        <h2 id="work-h">Work</h2>
-
-        <article class="row">
-          <h3>M2P Fintech, <span class="role">Software Engineer</span></h3>
-          <p class="note"><span><time datetime="2026-08">Aug 2026</time> to present</span> <span>Bengaluru</span></p>
-          <div class="text">
-            <ul>
-              <li>Build backend features for a lending platform in Java and Spring Boot, on MySQL and Oracle.</li>
-              <li>Built a co-lending repayment schedule API for external lenders, and an originator onboarding API with validation.</li>
-              <li>Made credit bureau timeouts configurable, which stopped connection pool exhaustion and pod restarts.</li>
-              <li>Led six root-cause investigations, including job deadlocks and out-of-memory crashes in async events.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>CrashPlan, <span class="role">Associate Software Engineer</span></h3>
-          <p class="note"><span><time datetime="2025-07">Jul 2025</time> to <time datetime="2026-06">Jun 2026</time></span> <span>Bengaluru</span></p>
-          <div class="text">
-            <ul>
-              <li>Built a multi-tenant admin tool in React and Spring Boot to inspect customer data, debug production issues and retry failed workflows.</li>
-              <li>Built API gateway features with JWT, Azure AD role-based access and Azure Key Vault.</li>
-              <li>Built Kafka retry and recovery workflows with request correlation and bulk operations.</li>
-              <li>Migrated the client job scheduler from a legacy Spring monolith to Spring Boot microservices, using Quartz.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>TheBingeTown, <span class="role">Software Development Engineer</span></h3>
-          <p class="note"><span><time datetime="2025-01">Jan 2025</time> to <time datetime="2025-04">Apr 2025</time></span> <span>Bengaluru</span></p>
-          <div class="text">
-            <p>Built a coupon redemption API and integrated its discounts with Google Pay.</p>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Smollan Group, <span class="role">Backend Engineer Intern</span></h3>
-          <p class="note"><span><time datetime="2024-05">May 2024</time> to <time datetime="2024-11">Nov 2024</time></span> <span>Remote</span></p>
-          <div class="text">
-            <p>Containerized FastAPI services with Docker and moved deployments from virtual machines to Google Cloud Run.</p>
-          </div>
-        </article>
-      </section>
-
-      <section id="projects" aria-labelledby="projects-h">
-        <h2 id="projects-h">Projects</h2>
-
-        <article class="row lead-project">
-          <h3>Repo Agent</h3>
-          <p class="note"><span>Python</span> <span>FastAPI</span> <span>Claude API</span> <span>Docker</span></p>
-          <div class="text">
-            <p>Repo Agent investigates a code repository and must cite file and line evidence for each root cause. It finds relevant code with local embeddings and vector search. It is still an alpha.</p>
-            <figure>
-              <figcaption>Questions where the right file was in the top 5 results, in a 15-question test on Repo Agent’s own code</figcaption>
-              <div class="result">
-                <span>Repo Agent</span>
-                <svg class="ticks" viewBox="0 0 206 16" aria-hidden="true"><path d="M0 8H206" /><path class="found" d="M0 8H164" /></svg>
-                <strong>12 of 15</strong>
-              </div>
-              <div class="result">
-                <span>Identifier search</span>
-                <svg class="ticks" viewBox="0 0 206 16" aria-hidden="true"><path d="M0 8H206" /><path class="found" d="M0 8H66" /></svg>
-                <strong>5 of 15</strong>
-              </div>
-            </figure>
-            <p>The test measures finding the right file, not whether the root cause is correct.</p>
-            <p>Repo Agent works under a hard spend limit and runs tests in a Docker sandbox with no network. A person has to approve before it opens a draft pull request.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/AutonomousAI">Repo Agent code</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Latency Budget Tracker</h3>
-          <p class="note"><span>Java</span> <span>Spring Boot</span> <span>React</span> <span>PostgreSQL</span> <span>Redis</span></p>
-          <div class="text">
-            <p>A demo that compares p95 latency with a budget for each of six request stages. It uses Resilience4j circuit breakers and OpenTelemetry tracing, and sends async alerts that suppress duplicates.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/latency-budget-tracker">Latency Budget Tracker code</a></li>
-              <li><a href="https://latency-budget-tracker.vercel.app">Latency Budget Tracker demo</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Market Data Platform</h3>
-          <p class="note"><span>Java</span> <span>Spring Boot</span> <span>WebSocket</span> <span>Docker</span></p>
-          <div class="text">
-            <p>Reads live trades and order books from Binance over a WebSocket, passes them through an in-process event bus with four worker threads, and serves them over a REST API.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/Market-Data-Platform">Market Data Platform code</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>NearPharma</h3>
-          <p class="note"><span>Java</span> <span>Spring Boot</span> <span>Docker</span></p>
-          <div class="text">
-            <p>A REST API that finds nearby pharmacies from coordinates and returns directions, using a third-party maps API.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/NearPharmaViaSpringboot">NearPharma code</a></li>
-              <li><a href="https://near-pharma-via-springboot.vercel.app">NearPharma demo</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Fitness API</h3>
-          <p class="note"><span>Java</span> <span>Spring Cloud</span> <span>RabbitMQ</span> <span>MongoDB</span></p>
-          <div class="text">
-            <p>A microservices project with a gateway, Eureka service discovery and a config server. Activity recommendations come from an LLM (Gemini).</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/FitnessApiViaSpringboot">Fitness API code</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>AI Website Generator backend</h3>
-          <p class="note"><span>Java</span> <span>Spring Boot</span> <span>Spring AI</span> <span>PostgreSQL</span> <span>MinIO</span></p>
-          <div class="text">
-            <p>A backend that generates website code from text prompts, with JWT authentication and project roles.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/AI-website-generator-backend">AI Website Generator backend code</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Kube Credential</h3>
-          <p class="note"><span>TypeScript</span> <span>Node.js</span> <span>React</span> <span>Docker</span></p>
-          <div class="text">
-            <p>Kube Credential is two small Node.js services in TypeScript that issue and verify credentials, with a React front end and Docker Compose. The issuing service rejects duplicates.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/kubectl">Kube Credential code</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="row">
-          <h3>Rescord</h3>
-          <p class="note"><span>JavaScript</span> <span>Node.js</span> <span>React</span> <span>Socket.IO</span> <span>MongoDB</span></p>
-          <div class="text">
-            <p>Rescord is a chat app from 2023, modelled on Discord and built with Node.js and React. It has direct messages, friend invitations, and video rooms over WebRTC.</p>
-            <ul class="links">
-              <li><a href="https://github.com/warisamir/clientserver">Rescord code</a></li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section id="open-source" aria-labelledby="oss-h">
-        <h2 id="oss-h">Open source</h2>
-        <article class="row">
-          <h3>Keycloak, <span class="role">reproducible builds</span></h3>
-          <p class="note"><span>Merged <time datetime="2026-12">Dec 2026</time></span></p>
-          <div class="text">
-            <p>I made the output of <code>kc.sh build</code> reproducible by replacing unordered maps and sets with ordered ones, and added a regression test. Classes that differed between builds went from 2 of 1,511 to 0.</p>
-            <ul class="links">
-              <li><a href="https://github.com/keycloak/keycloak/pull/55836">Pull request #55836</a></li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section id="skills" aria-labelledby="skills-h">
-        <h2 id="skills-h">Skills</h2>
-        <dl class="skills">
-          <div class="row"><dt class="note">Languages</dt><dd>Java, Python, SQL, JavaScript, TypeScript</dd></div>
-          <div class="row"><dt class="note">Frameworks and APIs</dt><dd>Spring Boot, Spring Cloud, Hibernate, FastAPI, Node.js, Express, REST APIs, React</dd></div>
-          <div class="row"><dt class="note">Messaging, cache, jobs</dt><dd>Kafka, RabbitMQ, Redis, Quartz</dd></div>
-          <div class="row"><dt class="note">Databases</dt><dd>MySQL, PostgreSQL, MongoDB, Oracle</dd></div>
-          <div class="row"><dt class="note">Cloud and delivery</dt><dd>Docker, AWS, Google Cloud Run, Azure AD, GitHub Actions</dd></div>
-          <div class="row"><dt class="note">Monitoring</dt><dd>Grafana, Prometheus, Kibana, OpenTelemetry</dd></div>
-          <div class="row"><dt class="note">Still learning</dt><dd>Kubernetes, Go</dd></div>
-        </dl>
-      </section>
-
-      <section id="education" aria-labelledby="edu-h">
-        <h2 id="edu-h">Education and problem solving</h2>
-        <article class="row">
-          <h3>ABES Engineering College</h3>
-          <p class="note"><span>2020 to 2024</span> <span>Ghaziabad</span></p>
-          <p class="text">B.Tech in Information Technology.</p>
-        </article>
-        <article class="row">
-          <h3>LeetCode</h3>
-          <p class="text">I have solved 1,190+ problems, and ranked 763 of 30,000+ in a Biweekly Contest. <a href="https://leetcode.com/u/warisamir19/">See my LeetCode profile</a>.</p>
-        </article>
-      </section>
-
-      <section id="questions" aria-labelledby="q-h">
-        <h2 id="q-h">Quick answers for recruiters</h2>
-        <article class="row">
-          <h3>How much experience does Waris Amir have?</h3>
-          <p class="text">Waris Amir has worked in software engineering roles since January 2025: TheBingeTown (January to April 2025), CrashPlan (July 2025 to June 2026) and M2P Fintech (August 2026 to present). Before that he was a backend engineer intern at Smollan Group from May to November 2024.</p>
-        </article>
-        <article class="row">
-          <h3>What has Waris Amir built with Java and Kafka?</h3>
-          <p class="text">At M2P Fintech, Waris Amir builds lending platform features in Java and Spring Boot, including a co-lending repayment schedule API. At CrashPlan he built Kafka retry and recovery workflows and moved a job scheduler from a Spring monolith to Spring Boot microservices.</p>
-        </article>
-        <article class="row">
-          <h3>What has Waris Amir built with LLM agents and RAG?</h3>
-          <p class="text">Waris Amir built Repo Agent, an open-source LLM agent in Python that is still an alpha. It uses retrieval-augmented generation (RAG) to find relevant code, looks for the root cause of a problem, and must cite file and line evidence.</p>
-        </article>
-        <article class="row">
-          <h3>Which of Waris Amir’s projects use Node.js?</h3>
-          <p class="text">Kube Credential, written in TypeScript, and Rescord, a chat app written in JavaScript. His work experience is mainly in Java and Spring Boot.</p>
-        </article>
-        <article class="row">
-          <h3>Is Waris Amir open to work?</h3>
-          <p class="text">Yes. Waris Amir is open to backend, full-stack and AI engineering roles. The best way to reach him is by email, at the address in the Contact section below.</p>
-        </article>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-h">
-        <h2 id="contact-h">Contact</h2>
-        <div class="row">
-          <div class="text">
-            <p>If you are hiring for a backend, full-stack or AI engineering role, write to me at <a href="mailto:warisamir1918@gmail.com">warisamir1918@gmail.com</a>.</p>
-            <ul class="links">
-              <li><a href="https://drive.google.com/file/d/1QHUsyAObkpGDqaLeomDw647ZHp4gwNA_/view?usp=sharing">View resume</a></li>
-              <li><a href="https://drive.google.com/uc?export=download&amp;id=1QHUsyAObkpGDqaLeomDw647ZHp4gwNA_">Download resume</a></li>
-              <li><a href="https://www.linkedin.com/in/waris-amir-0387461b3/">LinkedIn</a></li>
-              <li><a href="https://github.com/warisamir">GitHub</a></li>
-            </ul>
-          </div>
+    <section id="ask" class="over" data-pose="ask" aria-labelledby="ask-h">
+      <div class="chat">
+        <h2 id="ask-h">Ask my robot</h2>
+        <p>It knows my work, projects and skills, and only what is on this page.</p>
+        <div class="ask-ideas">
+          <button type="button">What has Waris built with AI?</button>
+          <button type="button">How much Java experience does he have?</button>
+          <button type="button">What did he do at CrashPlan?</button>
         </div>
-      </section>
-    </main>
-  </div>
+        <div class="ask-log" role="log" aria-live="polite" aria-label="Questions and answers" tabindex="0"></div>
+        <form>
+          <label for="ask-input">Your question</label>
+          <div class="ask-field">
+            <input id="ask-input" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" required>
+            <button class="button" type="submit">Ask</button>
+          </div>
+        </form>
+        <p class="ask-privacy">Questions may be sent to Groq, a US company, to write an answer, so please leave out private details. AI can make mistakes.</p>
+      </div>
+    </section>
+
+    <section id="work" class="over" data-pose="work" aria-labelledby="work-h">
+      <h2 id="work-h">Work</h2>
+      <ol class="jobs">
+        <li class="job rise">
+          <h3 class="huge">M2P Fintech</h3>
+          <p class="meta">Software Engineer, Bengaluru, <time datetime="2026-08">Aug 2026</time> to present</p>
+          <ul>
+            <li>Build backend features for a lending platform in Java and Spring Boot, on MySQL and Oracle.</li>
+            <li>Built a co-lending repayment schedule API for external lenders, and an originator onboarding API with validation.</li>
+            <li>Made credit bureau timeouts configurable, which stopped connection pool exhaustion and pod restarts.</li>
+            <li>Led six root-cause investigations, including job deadlocks and out-of-memory crashes in async events.</li>
+          </ul>
+        </li>
+        <li class="job rise">
+          <h3 class="huge">CrashPlan</h3>
+          <p class="meta">Associate Software Engineer, Bengaluru, <time datetime="2025-07">Jul 2025</time> to <time datetime="2026-06">Jun 2026</time></p>
+          <ul>
+            <li>Built a multi-tenant admin tool in React and Spring Boot to inspect customer data, debug production issues and retry failed workflows.</li>
+            <li>Built API gateway features with JWT, Azure AD role-based access and Azure Key Vault.</li>
+            <li>Built Kafka retry and recovery workflows with request correlation and bulk operations.</li>
+            <li>Migrated the client job scheduler from a legacy Spring monolith to Spring Boot microservices, using Quartz.</li>
+          </ul>
+        </li>
+        <li class="job rise">
+          <h3 class="huge">TheBingeTown</h3>
+          <p class="meta">Software Development Engineer, Bengaluru, <time datetime="2025-01">Jan 2025</time> to <time datetime="2025-04">Apr 2025</time></p>
+          <ul><li>Built a coupon redemption API and integrated its discounts with Google Pay.</li></ul>
+        </li>
+        <li class="job rise">
+          <h3 class="huge">Smollan Group</h3>
+          <p class="meta">Backend Engineer Intern, remote, <time datetime="2024-05">May 2024</time> to <time datetime="2024-11">Nov 2024</time></p>
+          <ul><li>Containerized FastAPI services with Docker and moved deployments from virtual machines to Google Cloud Run.</li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" class="over" data-pose="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <div class="panels">
+        <article class="panel" style="--tone:#3ce6c8;--on:#06130f;--mark:#4a35d6">
+          <div>
+            <h3>Repo Agent</h3>
+            <p>Repo Agent investigates a code repository and must cite file and line evidence for each root cause. It finds relevant code with local embeddings and vector search. It is still an alpha.</p>
+            <p>It works under a hard spend limit and runs tests in a Docker sandbox with no network. A person has to approve before it opens a draft pull request.</p>
+            <p class="stack">Python, FastAPI, Claude API, Docker</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/AutonomousAI">Repo Agent code</a></li></ul>
+          </div>
+          <div class="fig">
+            <svg viewBox="0 0 480 240" role="img" aria-label="Vector search found 12 of 15, identifier search found 5 of 15">
+              <text x="0" y="34" style="font:400 30px Anton,Impact">Vector search: 12 of 15</text>
+              <g><rect class="mark-fill" x="0" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="31" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="62" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="93" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="124" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="155" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="186" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="217" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="248" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="279" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="310" y="52" width="24" height="54" rx="4"/><rect class="mark-fill" x="341" y="52" width="24" height="54" rx="4"/><rect class="fill soft" x="372" y="52" width="24" height="54" rx="4"/><rect class="fill soft" x="403" y="52" width="24" height="54" rx="4"/><rect class="fill soft" x="434" y="52" width="24" height="54" rx="4"/></g>
+              <text x="0" y="160" style="font:400 30px Anton,Impact">Identifier search: 5 of 15</text>
+              <g><rect class="mark-fill" x="0" y="178" width="24" height="54" rx="4"/><rect class="mark-fill" x="31" y="178" width="24" height="54" rx="4"/><rect class="mark-fill" x="62" y="178" width="24" height="54" rx="4"/><rect class="mark-fill" x="93" y="178" width="24" height="54" rx="4"/><rect class="mark-fill" x="124" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="155" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="186" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="217" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="248" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="279" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="310" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="341" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="372" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="403" y="178" width="24" height="54" rx="4"/><rect class="fill soft" x="434" y="178" width="24" height="54" rx="4"/></g>
+            </svg>
+            <p>How often the right file was in the top 5, on 15 questions about its own code. This measures finding the file, not whether the cause is right.</p>
+          </div>
+        </article>
+        <article class="panel" style="--tone:#5b46e8;--on:#fff;--mark:#f6b14a">
+          <div>
+            <h3>Latency Budget Tracker</h3>
+            <p>A demo that compares p95 latency with a budget for each of six request stages. It uses Resilience4j circuit breakers and OpenTelemetry tracing, and sends async alerts that suppress duplicates.</p>
+            <p class="stack">Java, Spring Boot, React, PostgreSQL, Redis</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/latency-budget-tracker">Latency Budget Tracker code</a></li><li><a href="https://latency-budget-tracker.vercel.app">Live demo</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 340" role="img" aria-label="Budgets for six stages: authentication 20 ms, validation 10 ms, business logic 50 ms, cache 10 ms, database 40 ms, response 5 ms"><text x="0" y="31">Authentication</text><rect class="mark-fill" x="175" y="8" width="90" height="36" rx="5"/><text x="275" y="31">20 ms</text><text x="0" y="87">Validation</text><rect class="mark-fill" x="175" y="64" width="45" height="36" rx="5"/><text x="230" y="87">10 ms</text><text x="0" y="143">Business logic</text><rect class="mark-fill" x="175" y="120" width="225" height="36" rx="5"/><text x="410" y="143">50 ms</text><text x="0" y="199">Cache</text><rect class="mark-fill" x="175" y="176" width="45" height="36" rx="5"/><text x="230" y="199">10 ms</text><text x="0" y="255">Database</text><rect class="mark-fill" x="175" y="232" width="180" height="36" rx="5"/><text x="365" y="255">40 ms</text><text x="0" y="311">Response</text><rect class="mark-fill" x="175" y="288" width="22" height="36" rx="5"/><text x="208" y="311">5 ms</text></svg>
+        </article>
+        <article class="panel" style="--tone:#f6b14a;--on:#1c1200;--mark:#4a35d6">
+          <div>
+            <h3>Market Data Platform</h3>
+            <p>Reads live trades and order books from Binance over a WebSocket, passes them through an in-process event bus with four worker threads, and serves them over a REST API.</p>
+            <p class="stack">Java, Spring Boot, WebSocket, Docker</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/Market-Data-Platform">Market Data Platform code</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 320" role="img" aria-label="Binance WebSocket feeds an event bus with four workers, which feed a REST API">
+            <rect x="2" y="130" width="112" height="60" rx="14"/><text x="58" y="165" text-anchor="middle">Binance</text>
+            <path d="M114 160h50M164 160C200 160 196 40 232 40M164 160C200 160 196 120 232 120M164 160C200 160 196 200 232 200M164 160C200 160 196 280 232 280M302 40C340 40 334 160 366 160M302 120C340 120 334 160 366 160M302 200C340 200 334 160 366 160M302 280C340 280 334 160 366 160"/>
+            <g class="mark-fill"><circle cx="267" cy="40" r="34"/><circle cx="267" cy="120" r="34"/><circle cx="267" cy="200" r="34"/><circle cx="267" cy="280" r="34"/></g>
+            <g text-anchor="middle" style="fill:#fff"><text style="fill:#fff" x="267" y="45">1</text><text style="fill:#fff" x="267" y="125">2</text><text style="fill:#fff" x="267" y="205">3</text><text style="fill:#fff" x="267" y="285">4</text></g>
+            <rect x="366" y="130" width="112" height="60" rx="14"/><text x="422" y="165" text-anchor="middle">REST API</text>
+          </svg>
+        </article>
+        <article class="panel" style="--tone:#eceee9;--on:#11151e;--mark:#5b46e8">
+          <div>
+            <h3>NearPharma</h3>
+            <p>A REST API that finds nearby pharmacies from coordinates and returns directions, using a third-party maps API.</p>
+            <p class="stack">Java, Spring Boot, Docker</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/NearPharmaViaSpringboot">NearPharma code</a></li><li><a href="https://near-pharma-via-springboot.vercel.app">Live demo</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 330" aria-hidden="true">
+            <g class="soft"><circle cx="230" cy="165" r="50"/><circle cx="230" cy="165" r="100"/><circle cx="230" cy="165" r="155"/></g>
+            <path class="mark" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" d="M230 165L262 165 262 100 300 100"/>
+            <circle class="fill" cx="230" cy="165" r="11"/>
+            <g class="mark-fill"><path d="M291 78h18v13h13v18h-13v13h-18v-13h-13v-18h13z"/></g>
+            <g class="fill"><path d="M121 236h12v9h9v12h-9v9h-12v-9h-9v-12h9zM361 206h12v9h9v12h-9v9h-12v-9h-9v-12h9zM141 56h12v9h9v12h-9v9h-12v-9h-9v-12h9z"/></g>
+          </svg>
+        </article>
+        <article class="panel" style="--tone:#1d4c47;--mark:#3ce6c8">
+          <div>
+            <h3>Fitness API</h3>
+            <p>A microservices project with a gateway, Eureka service discovery and a config server. Activity recommendations come from an LLM (Gemini).</p>
+            <p class="stack">Java, Spring Cloud, RabbitMQ, MongoDB</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/FitnessApiViaSpringboot">Fitness API code</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 320" role="img" aria-label="A gateway routes to user, activity and AI services. The activity service sends events to the AI service through RabbitMQ.">
+            <rect x="160" y="4" width="160" height="58" rx="14"/><text x="240" y="38" text-anchor="middle">Gateway</text>
+            <path d="M240 62v36M240 98C240 130 76 112 76 148M240 98v50M240 98C240 130 404 112 404 148"/>
+            <rect x="4" y="148" width="144" height="58" rx="14"/><text x="76" y="182" text-anchor="middle">Users</text>
+            <rect x="168" y="148" width="144" height="58" rx="14"/><text x="240" y="182" text-anchor="middle">Activity</text>
+            <rect x="332" y="148" width="144" height="58" rx="14"/><text x="404" y="182" text-anchor="middle">AI</text>
+            <path class="mark" stroke-width="4" d="M240 206C240 290 404 290 404 212M394 226l10-14 10 14"/><text x="322" y="300" text-anchor="middle">RabbitMQ</text>
+          </svg>
+        </article>
+        <article class="panel" style="--tone:#2a2659;--mark:#f6b14a">
+          <div>
+            <h3>AI Website Generator</h3>
+            <p>A backend that generates website code from text prompts, with JWT authentication and project roles.</p>
+            <p class="stack">Java, Spring Boot, Spring AI, PostgreSQL, MinIO</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/AI-website-generator-backend">AI Website Generator code</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <rect x="4" y="100" width="170" height="100" rx="18"/><path d="M28 132h118M28 152h90M28 172h60"/>
+            <path class="mark" stroke-width="5" d="M186 150h60M232 136l16 14-16 14"/>
+            <rect x="262" y="40" width="214" height="220" rx="18"/><path d="M262 78h214"/><g class="mark-fill"><circle cx="284" cy="59" r="6"/><rect x="284" y="98" width="170" height="62" rx="8"/></g><path d="M284 184h78M284 204h78M284 224h50M384 180h70v54h-70z"/>
+          </svg>
+        </article>
+        <article class="panel" style="--tone:#1b2130;--mark:#3ce6c8">
+          <div>
+            <h3>Kube Credential</h3>
+            <p>Kube Credential is two small Node.js services in TypeScript that issue and verify credentials, with a React front end and Docker Compose. The issuing service rejects duplicates.</p>
+            <p class="stack">TypeScript, Node.js, React, Docker</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/kubectl">Kube Credential code</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 280" role="img" aria-label="One service issues a credential, the other verifies it">
+            <rect x="4" y="80" width="140" height="120" rx="18"/><text x="74" y="145" text-anchor="middle">Issue</text>
+            <rect x="336" y="80" width="140" height="120" rx="18"/><text x="406" y="145" text-anchor="middle">Verify</text>
+            <path d="M144 140h40M296 140h40"/><rect class="mark" x="184" y="104" width="112" height="72" rx="10"/><path class="mark" stroke-width="5" d="M216 140l17 17 32-34"/>
+          </svg>
+        </article>
+        <article class="panel" style="--tone:#c9c2ff;--on:#15102e;--mark:#4a35d6">
+          <div>
+            <h3>Rescord</h3>
+            <p>Rescord is a chat app from 2023, modelled on Discord and built with Node.js and React. It has direct messages, friend invitations, and video rooms over WebRTC.</p>
+            <p class="stack">JavaScript, Node.js, React, Socket.IO, MongoDB</p>
+            <ul class="links"><li><a href="https://github.com/warisamir/clientserver">Rescord code</a></li></ul>
+          </div>
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <path d="M40 30h210a22 22 0 0 1 22 22v44a22 22 0 0 1-22 22H76l-36 28z"/><path d="M72 62h150M72 86h96"/>
+            <path class="mark-fill" d="M440 130H230a22 22 0 0 0-22 22v44a22 22 0 0 0 22 22h174l36 28z"/>
+            <g class="fill"><circle cx="86" cy="252" r="22"/><circle cx="142" cy="252" r="22"/></g>
+          </svg>
+        </article>
+      </div>
+    </section>
+
+    <section id="open-source" class="over keycloak" data-pose="more" aria-labelledby="oss-h">
+      <h2 id="oss-h">Open source</h2>
+      <p class="huge" aria-hidden="true">2 → 0</p>
+      <div class="cols">
+        <p>I made the output of Keycloak’s <code>kc.sh build</code> reproducible by replacing unordered maps and sets with ordered ones, and added a regression test. Classes that differed between builds went from 2 of 1,511 to 0.</p>
+        <p>Merged in <time datetime="2026-12">December 2026</time>: <a href="https://github.com/keycloak/keycloak/pull/55836">Keycloak pull request #55836</a></p>
+      </div>
+    </section>
+
+    <section id="skills" class="over section-small" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Java, Python, SQL, JavaScript, TypeScript</dd></div>
+        <div><dt>Frameworks and APIs</dt><dd>Spring Boot, Spring Cloud, Hibernate, FastAPI, Node.js, Express, REST APIs, React</dd></div>
+        <div><dt>Messaging, cache, jobs</dt><dd>Kafka, RabbitMQ, Redis, Quartz</dd></div>
+        <div><dt>Databases</dt><dd>MySQL, PostgreSQL, MongoDB, Oracle</dd></div>
+        <div><dt>Cloud and delivery</dt><dd>Docker, AWS, Google Cloud Run, Azure AD, GitHub Actions</dd></div>
+        <div><dt>Monitoring</dt><dd>Grafana, Prometheus, Kibana, OpenTelemetry</dd></div>
+        <div><dt>Still learning</dt><dd>Kubernetes, Go</dd></div>
+        <div><dt>Problem solving</dt><dd>1,190+ problems on <a href="https://leetcode.com/u/warisamir19/">LeetCode</a>, and rank 763 of 30,000+ in a Biweekly Contest</dd></div>
+        <div><dt>Education</dt><dd>B.Tech in Information Technology, ABES Engineering College, Ghaziabad, 2020 to 2024</dd></div>
+      </dl>
+    </section>
+
+    <section id="questions" class="over section-small" aria-labelledby="q-h">
+      <h2 id="q-h">Quick answers for recruiters</h2>
+      <div class="answers">
+        <div class="rise"><h3>How much experience does Waris Amir have?</h3><p>Waris Amir has worked in software engineering roles since January 2025: TheBingeTown (January to April 2025), CrashPlan (July 2025 to June 2026) and M2P Fintech (August 2026 to present). Before that he was a backend engineer intern at Smollan Group from May to November 2024.</p></div>
+        <div class="rise"><h3>What has Waris Amir built with Java and Kafka?</h3><p>At M2P Fintech, Waris Amir builds lending platform features in Java and Spring Boot, including a co-lending repayment schedule API. At CrashPlan he built Kafka retry and recovery workflows and moved a job scheduler from a Spring monolith to Spring Boot microservices.</p></div>
+        <div class="rise"><h3>What has Waris Amir built with LLM agents and RAG?</h3><p>Waris Amir built Repo Agent, an open-source LLM agent in Python that is still an alpha. It uses retrieval-augmented generation (RAG) to find relevant code, looks for the root cause of a problem, and must cite file and line evidence.</p></div>
+        <div class="rise"><h3>Which of Waris Amir’s projects use Node.js?</h3><p>Kube Credential, written in TypeScript, and Rescord, a chat app written in JavaScript. His work experience is mainly in Java and Spring Boot.</p></div>
+        <div class="rise"><h3>Is Waris Amir open to work?</h3><p>Yes. Waris Amir is open to backend, full-stack and AI engineering roles. The best way to reach him is by email, at the address in the Contact section below.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="over" data-pose="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let’s talk</h2>
+      <p>I’m open to backend, full-stack and AI engineering roles. Write to me at <a href="mailto:warisamir1918@gmail.com">warisamir1918@gmail.com</a>.</p>
+      <ul class="links">
+        <li><a href="https://drive.google.com/file/d/1QHUsyAObkpGDqaLeomDw647ZHp4gwNA_/view?usp=sharing">View resume</a></li>
+        <li><a href="https://drive.google.com/uc?export=download&amp;id=1QHUsyAObkpGDqaLeomDw647ZHp4gwNA_">Download resume</a></li>
+        <li><a href="https://www.linkedin.com/in/waris-amir-0387461b3/">LinkedIn</a></li>
+        <li><a href="https://github.com/warisamir">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="/ask/ask.mjs"></script>
+  <script type="module">
+    const risers = document.querySelectorAll(".rise");
+    const watcher = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); watcher.unobserve(entry.target); }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    document.documentElement.classList.add("js");
+    for (const item of risers) watcher.observe(item);
+    // The page is readable before the 3D scene arrives, and without it.
+    const load = () => import("/robot.js").catch((error) => console.warn("3D scene unavailable:", error.message));
+    "requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300);
+  </script>
 </body>
 
 </html>

@@ -30,3 +30,6 @@ Thumbs.db
 
 # Apache config, unused on Vercel
 .htaccess
+
+# Source of the bundled 3D scene
+src/

@@ -1,0 +1,153 @@
+@font-face { font-family: "Anton"; src: url("/fonts/anton.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("/fonts/libre-franklin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0c12;
+  --panel: #12161f;
+  --ink: #eceee9;
+  --muted: #9aa3b5;
+  --rule: #2a3040;
+  --cyan: #3ce6c8;
+  --violet: #a89cff;
+  --amber: #f6b14a;
+  --pad: clamp(1.25rem, 3.4vw, 3.5rem);
+  --big: "Anton", Impact, "Arial Narrow", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 "Libre Franklin", "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, .huge { font-family: var(--big); font-weight: 400; text-transform: uppercase; line-height: 0.98; letter-spacing: -0.005em; }
+a { color: inherit; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+a:hover { color: var(--cyan); }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
+[hidden] { display: none !important; }
+
+.skip { position: fixed; top: -5rem; left: 1rem; z-index: 10; padding: 0.7rem 1rem; background: var(--cyan); color: var(--bg); }
+.skip:focus { top: 1rem; color: var(--bg); }
+
+/* Layers: giant name, then the robot, then everything readable. */
+#stage { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
+.over { position: relative; z-index: 2; }
+
+.top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--pad); font-weight: 600; font-size: 0.95rem; background: linear-gradient(var(--bg) 55%, transparent); }
+.top a { text-decoration: none; padding: 0.25rem 0; color: inherit; }
+.top a:hover { text-decoration: underline; }
+.top nav { display: flex; gap: clamp(0.9rem, 2.2vw, 2rem); }
+
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 36rem; }
+.hero h1 { position: absolute; z-index: 0; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--pad) 12vh; font-size: min(17.4vw, 62vh); line-height: 1; white-space: nowrap; user-select: none; }
+.hero-foot { position: absolute; z-index: 2; inset: auto var(--pad) clamp(1.5rem, 4vh, 2.75rem); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+.hero-foot p { max-width: 25rem; font-size: 1.125rem; line-height: 1.5; }
+.hero-foot div { display: grid; justify-items: end; gap: 1rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-weight: 600; }
+.button { display: inline-block; padding: 0.95rem 1.5rem; background: var(--cyan); color: #06130f; font: 700 1.0625rem/1.2 "Libre Franklin", Arial, sans-serif; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; }
+.button:hover { background: var(--ink); color: #06130f; }
+.button:disabled { opacity: 0.55; cursor: wait; }
+
+section { scroll-margin-top: 0; padding: clamp(6rem, 16vh, 11rem) var(--pad); }
+h2 { font-size: clamp(3.25rem, 9.5vw, 9.5rem); }
+h3 { font-size: 1.35rem; line-height: 1.25; }
+
+/* Ask the robot */
+#ask { display: flex; align-items: center; min-height: 100vh; padding-block: 5rem 3rem; }
+.chat { width: min(38rem, 100%); margin-left: auto; padding: clamp(1.5rem, 3vw, 2.75rem); background: var(--panel); border-radius: 1.75rem 1.75rem 1.75rem 0.3rem; }
+.chat h2 { font-size: clamp(2.5rem, 5vw, 4.25rem); }
+.chat > p { margin-top: 0.9rem; color: var(--muted); }
+.ask-ideas { display: grid; justify-items: start; gap: 0.6rem; margin-top: 1.5rem; }
+.ask-ideas button { padding: 0.6rem 1.05rem; background: transparent; color: var(--ink); border: 1.5px solid #56607a; border-radius: 999px; font: 500 1rem/1.35 "Libre Franklin", Arial, sans-serif; text-align: left; cursor: pointer; }
+.ask-ideas button:hover { border-color: var(--cyan); color: var(--cyan); }
+.ask-log { max-height: max(13rem, calc(100vh - 34rem)); overflow-y: auto; overscroll-behavior: contain; }
+.ask-log:not(:empty) { margin-top: 1.5rem; }
+.ask-q { margin: 1.1rem 0 0 auto; width: fit-content; max-width: 85%; padding: 0.55rem 1rem; background: #2a2659; border-radius: 1.1rem 1.1rem 0.2rem 1.1rem; overflow-wrap: anywhere; }
+.ask-a { margin-top: 0.8rem; padding-right: 0.5rem; overflow-wrap: anywhere; }
+.ask-a small { display: block; margin-top: 0.35rem; font-size: 0.875rem; color: var(--muted); }
+.chat form { margin-top: 1.6rem; }
+.chat label { font-weight: 600; }
+.ask-field { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.ask-field input { flex: 1; min-width: 0; padding: 0.85rem 1.15rem; color: var(--ink); background: var(--bg); border: 1.5px solid #56607a; border-radius: 999px; font: inherit; }
+.chat .ask-privacy { font-size: 0.875rem; line-height: 1.5; }
+
+/* Work */
+.jobs { max-width: min(58rem, 64vw); margin-top: clamp(3rem, 8vh, 6rem); }
+.jobs li.job { padding: 0 0 clamp(3.5rem, 9vh, 6rem); }
+.job .huge { font-size: clamp(2.6rem, 6.2vw, 6rem); }
+.job .meta { margin-top: 0.7rem; color: var(--cyan); font-weight: 600; }
+.job ul { display: grid; gap: 0.75rem; margin-top: 1.3rem; max-width: 42rem; }
+.job li { padding-left: 1.4rem; position: relative; }
+.job li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--violet); }
+
+/* Projects: each panel sticks, and the next one slides over it */
+.panels { margin-top: clamp(3rem, 8vh, 6rem); }
+.panel { position: sticky; top: 5.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); min-height: min(36rem, calc(100vh - 7.5rem)); margin-bottom: 2rem; padding: clamp(1.5rem, 3.4vw, 3.5rem); border-radius: 1.75rem; background: var(--tone); color: var(--on, var(--ink)); overflow: hidden; }
+.panel > div { display: flex; flex-direction: column; }
+.panel h3 { font: 400 clamp(2.5rem, 5vw, 5rem)/1 var(--big); text-transform: uppercase; }
+.panel p { margin-top: 1.3rem; max-width: 34rem; font-size: 1.125rem; }
+.panel .stack { font-size: 1rem; font-weight: 600; opacity: 0.9; }
+.panel .links { margin-top: auto; padding-top: 1.75rem; }
+.panel .links a { text-decoration-color: currentColor; }
+.panel .links a:hover { color: inherit; text-decoration-thickness: 4px; }
+.panel svg { align-self: center; width: 100%; height: auto; max-height: 26rem; font: 600 15px "Libre Franklin", Arial, sans-serif; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.fig { justify-content: center; }
+.panel .fig p { font-size: 1rem; font-weight: 600; }
+.panel svg text { fill: currentColor; stroke: none; }
+.panel svg .fill { fill: currentColor; stroke: none; }
+.panel svg .soft { opacity: 0.28; }
+.panel svg .mark { stroke: var(--mark); }
+.panel svg .mark-fill { fill: var(--mark); stroke: none; }
+
+.keycloak p.huge { margin-top: 2.5rem; font-size: clamp(4.5rem, 19vw, 19rem); line-height: 0.95; color: var(--cyan); }
+.keycloak .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; margin-top: 2rem; font-size: 1.1875rem; }
+.skills { display: grid; margin-top: 3rem; }
+.skills div { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 0.3rem 2rem; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
+.skills dt { color: var(--muted); font-weight: 600; }
+.skills dd { font-size: clamp(1.2rem, 2.1vw, 1.85rem); line-height: 1.35; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: 3.5rem; }
+.answers h3 { margin-bottom: 0.7rem; }
+.answers p { color: #c9cedb; }
+.section-small h2 { font-size: clamp(2.75rem, 6.5vw, 6.5rem); }
+
+#contact { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.75rem; }
+#contact h2 { font-size: clamp(4rem, 14vw, 14rem); }
+#contact p { max-width: 30rem; font-size: 1.1875rem; }
+
+/* Panels rise a little as they enter. Without script they are simply visible. */
+.js .rise { opacity: 0; transform: translateY(3rem); transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .rise.in { opacity: 1; transform: none; }
+
+@media (max-width: 899px) {
+  .hero h1 { font-size: min(21.6vw, 24vh); justify-content: center; gap: 0.2em; align-items: flex-start; padding: 4.5rem 0 0; }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .hero-foot div { justify-items: start; }
+  .hero-foot p { font-size: 1.0625rem; }
+  #ask { align-items: flex-end; padding-top: 38vh; }
+  .chat { border-radius: 1.5rem 0.3rem 1.5rem 1.5rem; }
+  .jobs { max-width: none; }
+  .panel { position: static; grid-template-columns: 1fr; min-height: 0; }
+  .panel svg { max-height: 17rem; font-size: 21px; }
+  .keycloak .cols, .answers { grid-template-columns: 1fr; }
+  .skills div { grid-template-columns: 1fr; }
+  #contact { justify-content: flex-end; }
+}
+@media (max-width: 480px) {
+  .top { font-size: 0.875rem; }
+  .top > a { display: none; }
+  .top nav { width: 100%; justify-content: space-between; }
+}
+@media (max-height: 640px) and (min-width: 900px) { .panel { position: static; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rise { opacity: 1; transform: none; transition: none; }
+  .panel { position: static; }
+}
+@media print {
+  #stage, .top, #ask { display: none; }
+  body { color: #000; }
+  .js .rise { opacity: 1; transform: none; }
+  .hero { height: auto; min-height: 0; }
+  .hero h1, .hero-foot { position: static; font-size: 3rem; }
+  .panel { position: static; min-height: 0; color: #000; background: none; }
+}
