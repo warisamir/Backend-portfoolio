@@ -55,11 +55,11 @@ export const FACTS = [
   },
   {
     keys: ["skills", "skill", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "docker"],
-    answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI, Node.js and React; Kafka, RabbitMQ, Redis and Quartz; MySQL, PostgreSQL, MongoDB and Oracle; and Docker, GitHub Actions, and selected AWS and Google Cloud services. He is still learning Kubernetes and Go.",
+    answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI and React; Kafka, Redis and Quartz; MySQL and MongoDB; and Docker, GitHub Actions, and selected AWS and Google Cloud services. He is still learning Kubernetes.",
   },
   {
-    keys: ["kubernetes", "k8s", "go", "golang", "learning"],
-    answer: "Kubernetes and Go are things Waris is still learning. He has no professional experience with them listed here.",
+    keys: ["kubernetes", "k8s", "learning"],
+    answer: "Waris is still learning Kubernetes. He has no professional experience with it listed here.",
   },
   {
     keys: ["leetcode", "geeksforgeeks", "gfg", "dsa", "algorithms", "contest", "competitive", "problem", "problems"],

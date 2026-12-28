@@ -23,7 +23,7 @@
 
 ## Skills
 
-Java, Spring Boot, Python, Kafka, SQL databases, REST APIs, React, TypeScript, Node.js. Still learning: Kubernetes and Go.
+Java, Spring Boot, Python, Kafka, SQL databases, REST APIs, React, TypeScript. Still learning: Kubernetes.
 
 ## Contact
 
