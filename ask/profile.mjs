@@ -50,8 +50,12 @@ export const FACTS = [
     answer: "Waris has a merged pull request in Keycloak (#55836, December 2026). It made the output of kc.sh build reproducible by replacing unordered maps and sets with ordered ones, with a regression test. Classes that differed between builds went from 2 of 1,511 to 0.",
   },
   {
-    keys: ["skills", "skill", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "cloud", "aws", "docker"],
-    answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI, Node.js and React; Kafka, RabbitMQ, Redis and Quartz; MySQL, PostgreSQL, MongoDB and Oracle; and Docker, AWS, Google Cloud Run, Azure AD and GitHub Actions. He is still learning Kubernetes and Go.",
+    keys: ["cloud", "aws", "amazon", "ec2", "lambda", "cloudfront", "cloudwatch", "route53", "gcp", "google", "gcr", "bigquery", "cloudsql", "iam"],
+    answer: "On AWS, Waris has worked with EC2, Lambda, CloudFront, CloudWatch and Route 53. On Google Cloud, he has worked with Cloud Run, Compute Engine, Container Registry (GCR), Cloud SQL, BigQuery and IAM.",
+  },
+  {
+    keys: ["skills", "skill", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "docker"],
+    answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI, Node.js and React; Kafka, RabbitMQ, Redis and Quartz; MySQL, PostgreSQL, MongoDB and Oracle; and Docker, GitHub Actions, and selected AWS and Google Cloud services. He is still learning Kubernetes and Go.",
   },
   {
     keys: ["kubernetes", "k8s", "go", "golang", "learning"],
