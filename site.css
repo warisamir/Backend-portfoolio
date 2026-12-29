@@ -69,6 +69,16 @@ h3 { font-size: 1.35rem; line-height: 1.25; }
 .chat label { font-weight: 600; }
 .ask-field { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
 .ask-field input { flex: 1; min-width: 0; padding: 0.85rem 1.15rem; color: var(--ink); background: var(--bg); border: 1.5px solid #56607a; border-radius: 999px; font: inherit; }
+.ask-mic { --level: 0; flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; padding: 0; color: var(--ink); background: var(--bg); border: 1.5px solid #56607a; border-radius: 50%; cursor: pointer; }
+.ask-mic[hidden] { display: none; }
+.ask-mic:hover { border-color: var(--cyan); color: var(--cyan); }
+.ask-mic:disabled { opacity: 0.55; cursor: default; }
+.ask-mic svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ask-mic .stop-icon { display: none; fill: currentColor; stroke: none; }
+.ask-mic[data-state="listening"], .ask-mic[data-state="speaking"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 0 calc(var(--level) * 0.7rem) rgb(60 230 200 / 0.3); }
+.ask-mic[data-state="speaking"] .mic-icon { display: none; }
+.ask-mic[data-state="speaking"] .stop-icon { display: block; }
+.chat .ask-status:empty { display: none; }
 .chat .ask-privacy { font-size: 0.875rem; line-height: 1.5; }
 
 /* Work */

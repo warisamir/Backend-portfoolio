@@ -94,11 +94,15 @@ faceTexture.colorSpace = SRGBColorSpace;
 const face = part(new RoundedBoxGeometry(1.62, 1.063, 0.02, 4, 0.01), new MeshBasicMaterial({ map: faceTexture, transparent: true, toneMapped: false }), head, 0, -0.02, 0.88);
 face.renderOrder = 2;
 let mood = "idle";
+// Loudness of the visitor or the robot, 0 to 1.
+let level = 0;
 let drawn = "";
+// How open the mouth is, 0 to 1, while the robot speaks.
+let mouth = 0;
 
 function drawFace(lookX, lookY, open, now) {
   const frame = mood === "thinking" ? Math.floor(now / 220) % 3 : 0;
-  const state = [mood, Math.round(lookX * 20), Math.round(lookY * 20), Math.round(open * 6), frame].join();
+  const state = [mood, Math.round(lookX * 20), Math.round(lookY * 20), Math.round(open * 6), frame, Math.round(mouth * 12)].join();
   if (state === drawn) return;
   drawn = state;
   pen.clearRect(0, 0, 512, 336);
@@ -125,8 +129,17 @@ function drawFace(lookX, lookY, open, now) {
       mood === "happy" ? pen.stroke() : pen.fill();
     }
     pen.beginPath();
-    pen.arc(256 + x * 0.7, 214 + y, mood === "happy" ? 46 : 32, Math.PI * 0.2, Math.PI * 0.8);
-    pen.stroke();
+    if (mood === "speaking") {
+      const height = 14 + mouth * 58;
+      pen.roundRect(256 - 38 + x * 0.7, 244 + y - height / 2, 76, height, Math.min(28, height / 2));
+      pen.fill();
+    } else if (mood === "listening") {
+      pen.arc(256 + x * 0.7, 244 + y, 13, 0, Math.PI * 2);
+      pen.stroke();
+    } else {
+      pen.arc(256 + x * 0.7, 214 + y, mood === "happy" ? 46 : 32, Math.PI * 0.2, Math.PI * 0.8);
+      pen.stroke();
+    }
   }
   faceTexture.needsUpdate = true;
 }
@@ -229,8 +242,9 @@ function render(now, step = 0.06) {
   seen.x = ease(seen.x, Math.max(-1, Math.min(1, pointer.x - at.x / half.x)), 0.08);
   seen.y = ease(seen.y, Math.max(-1, Math.min(1, pointer.y + at.y / half.y)), 0.08);
   robot.rotation.y = at.r + seen.x * 0.18;
-  head.rotation.set(seen.y * 0.3, seen.x * 0.42, still ? 0 : Math.sin(now * 0.0009) * 0.03);
+  head.rotation.set(seen.y * 0.3, seen.x * 0.42, still ? 0 : mood === "listening" ? 0.14 : Math.sin(now * 0.0009) * 0.03);
   if (now > blinkAt + 130) blinkAt = now + 2400 + Math.random() * 2600;
+  mouth = ease(mouth, level, 0.45);
   drawFace(seen.x, seen.y, now > blinkAt && !still ? 0.1 : 1, now);
 
   const waving = now < waveUntil && !still;
@@ -241,7 +255,7 @@ function render(now, step = 0.06) {
     elbow.rotation.x = ease(elbow.rotation.x, mood === "thinking" ? -0.9 : -0.25, 0.08);
   }
   const pulse = 0.5 + 0.5 * Math.sin(now * (mood === "thinking" ? 0.014 : 0.003));
-  bulb.material.emissiveIntensity = 0.5 + pulse * 2;
+  bulb.material.emissiveIntensity = 0.5 + (mood === "listening" ? level * 3 : pulse * 2);
   lights.forEach((light, i) => (light.material.emissiveIntensity = Math.floor(now / 420) % 3 === i ? 2.4 : 0.25));
   moveEvents(still ? 40000 : now);
   renderer.render(scene, camera);
@@ -276,6 +290,7 @@ addEventListener("pointermove", (event) => {
 }, { passive: true });
 document.addEventListener("visibilitychange", () => { running = false; start(); });
 document.addEventListener("robot:mood", (event) => { mood = event.detail; if (still) drawStill(); });
+document.addEventListener("robot:level", (event) => { level = event.detail; });
 
 // The canvas ignores the pointer, so test clicks on empty space against the robot.
 const ray = new Raycaster();

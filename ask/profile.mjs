@@ -2,11 +2,11 @@
 // them when the model is unavailable, and the API sends them to the model.
 export const FACTS = [
   {
-    keys: ["who", "about", "yourself", "introduce", "summary", "waris", "profile"],
-    answer: "Waris Amir is a backend software engineer at M2P Fintech in Bengaluru, India. He builds Java and Spring Boot systems for a lending platform, and LLM agents in Python.",
+    keys: ["who", "about", "yourself", "introduce", "summary", "waris", "profile", "based", "location", "located", "city", "live", "lives", "kaam", "kaun", "kya"],
+    answer: "Waris Amir is a backend software engineer at M2P Fintech in Bengaluru, India. There he builds Java and Spring Boot systems for a lending platform. In his own projects, he builds LLM agents in Python.",
   },
   {
-    keys: ["experience", "years", "career", "worked", "history", "jobs", "companies", "long"],
+    keys: ["experience", "years", "career", "worked", "history", "jobs", "companies", "company", "employer", "last", "previous", "long"],
     answer: "Waris has worked in software engineering roles since January 2025: TheBingeTown (January to April 2025), CrashPlan (July 2025 to June 2026) and M2P Fintech (August 2026 to present). Before that he was a backend engineer intern at Smollan Group from May to November 2024.",
   },
   {
@@ -30,6 +30,10 @@ export const FACTS = [
     answer: "Java and Spring Boot are Waris's main tools. He uses them at M2P Fintech for lending APIs, and used them at CrashPlan for Kafka retry and recovery workflows, API gateway features and a job scheduler migration to microservices.",
   },
   {
+    keys: ["design", "architecture", "distributed", "scalable", "scale", "monolith"],
+    answer: "Waris's system design work includes moving a job scheduler from a legacy Spring monolith to microservices, a multi-tenant admin tool, and Kafka retry and recovery workflows at CrashPlan. As an intern at Smollan Group, he set up a primary-replica architecture.",
+  },
+  {
     keys: ["ai", "llm", "agent", "agents", "rag", "claude", "embeddings", "repo", "autonomous", "genai", "vector"],
     answer: "Waris built Repo Agent, an open-source LLM agent in Python that is still an alpha. It uses retrieval-augmented generation (RAG) and tool calling to look for the root cause of problems in a code repository, and must cite file and line evidence. In a 15-question test on its own code, the right file was in the top 5 for 12 questions, against 5 for identifier search. That test measures finding the right file, not whether the root cause is correct.",
   },
@@ -46,7 +50,7 @@ export const FACTS = [
     answer: "Waris is mainly a backend engineer, but he built a multi-tenant admin tool in React and Spring Boot at CrashPlan, and uses React in several projects, including Latency Budget Tracker and Rescord.",
   },
   {
-    keys: ["open-source", "opensource", "keycloak", "contribution", "contributions", "pull", "github"],
+    keys: ["open-source", "opensource", "keycloak", "contribution", "contributions", "pull", "github", "achievement", "achievements", "accomplishment"],
     answer: "Waris has a merged pull request in Keycloak (#55836, December 2026). It made the output of kc.sh build reproducible by replacing unordered maps and sets with ordered ones, with a regression test. Classes that differed between builds went from 2 of 1,511 to 0.",
   },
   {
@@ -54,7 +58,7 @@ export const FACTS = [
     answer: "On AWS, Waris has worked with EC2, Lambda, CloudFront, CloudWatch and Route 53. On Google Cloud, he has worked with Cloud Run, Compute Engine, Container Registry (GCR), Cloud SQL, BigQuery and IAM.",
   },
   {
-    keys: ["skills", "skill", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "docker"],
+    keys: ["skills", "skill", "python", "strength", "strengths", "strongest", "stack", "technologies", "tools", "languages", "databases", "database", "sql", "docker"],
     answer: "Waris works with Java, Python, SQL, JavaScript and TypeScript; Spring Boot, FastAPI and React; Kafka, Redis and Quartz; MySQL and MongoDB; and Docker, GitHub Actions, and selected AWS and Google Cloud services. He is still learning Kubernetes.",
   },
   {
@@ -78,13 +82,16 @@ export const FACTS = [
 export const UNKNOWN =
   "I don't have that information about Waris. Please ask him by email: the address is in the Contact section of this page.";
 
+export const GREETING = "Hi! I'm Waris's robot. Ask me about his work, projects or skills.";
+const GREETS = new Set("hi hii hello hey hola namaste namaskar good morning afternoon evening there robot".split(" "));
+
 const STOP = new Set(
   "a an and are at can could did do does for from has have he her his how i in is it me of on or tell that the there they this to us was what when where which will with would you your any much many use used uses using".split(" "),
 );
-const GENERAL = new Set("about experience worked project projects built skills tools open role roles problem problems current now".split(" "));
+const GENERAL = new Set("about experience worked project projects built skills tools open role roles problem problems current now kya company last".split(" "));
 const PRIVATE = /\b(salary|ctc|pay|paid|package|compensation|notice|visa|sponsor\w*|relocat\w*|age|old|married|religion|address|phone|number)\b/i;
 
-/** Best prewritten answer for a question, or UNKNOWN when nothing fits. */
+/** Best prewritten answer for a question, a greeting, or UNKNOWN when nothing fits. */
 export function answerFromFacts(question) {
   if (PRIVATE.test(question)) return UNKNOWN;
   const words = question
@@ -95,6 +102,8 @@ export function answerFromFacts(question) {
     .split(/\s+/)
     .map((word) => word.replace(/^[.\-]+|[.\-]+$/g, ""))
     .filter((word) => word && !STOP.has(word));
+  const said = question.toLowerCase().match(/[a-z]+/g) ?? [];
+  if (/^\s*(नमस्ते|नमस्कार|हैलो|हेलो)[\s!।]*$/.test(question) || (said.length && said.every((word) => GREETS.has(word)))) return GREETING;
   let best = null;
   let bestScore = 0;
   for (const fact of FACTS) {

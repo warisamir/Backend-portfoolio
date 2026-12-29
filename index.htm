@@ -184,10 +184,14 @@
           <label for="ask-input">Your question</label>
           <div class="ask-field">
             <input id="ask-input" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" required>
+            <button class="ask-mic" type="button" data-state="idle" aria-label="Ask by voice" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g class="mic-icon"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></g><rect class="stop-icon" x="7" y="7" width="10" height="10" rx="2"/></svg>
+            </button>
             <button class="button" type="submit">Ask</button>
           </div>
         </form>
-        <p class="ask-privacy">Questions may be sent to Groq, a US company, to write an answer, so please leave out private details. AI can make mistakes.</p>
+        <p class="ask-status" role="status"></p>
+        <p class="ask-privacy">Questions, typed or spoken, may be sent to Cloudflare, a US company, to be answered, so please leave out private details. The mic is only on while the robot is listening. AI can make mistakes.</p>
       </div>
     </section>
 
